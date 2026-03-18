@@ -1,0 +1,1 @@
+Lógica implementada: restricción SQL, create, write, contador y chatter.
