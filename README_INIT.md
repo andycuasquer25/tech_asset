@@ -1,0 +1,1 @@
+Estructura inicial del módulo tech_asset.
