@@ -1,0 +1,56 @@
+<odoo>
+    <record id="view_tech_asset_tree" model="ir.ui.view">
+        <field name="name">tech.asset.tree</field>
+        <field name="model">tech.asset</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="asset_type"/>
+                <field name="serial_number"/>
+                <field name="purchase_date"/>
+                <field name="user_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_tech_asset_form" model="ir.ui.view">
+        <field name="name">tech.asset.form</field>
+        <field name="model">tech.asset</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="asset_type"/>
+                        <field name="serial_number"/>
+                        <field name="purchase_date"/>
+                        <field name="user_id"/>
+                    </group>
+
+                    <button name="action_post_message"
+                            string="Enviar al chatter"
+                            type="object"
+                            class="btn-primary"/>
+                </sheet>
+
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tech_asset" model="ir.actions.act_window">
+        <field name="name">Activos Tecnológicos</field>
+        <field name="res_model">tech.asset</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_tech_asset_root" name="Activos TI"/>
+    <menuitem id="menu_tech_asset_inventory"
+              name="Inventario"
+              parent="menu_tech_asset_root"
+              action="action_tech_asset"/>
+</odoo>

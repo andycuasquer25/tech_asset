@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_tech_asset_user,tech.asset.user,model_tech_asset,base.group_user,1,1,1,1
